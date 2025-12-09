@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TCP/IP Mechanics: From Scratch to Expert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      /* Smooth scrolling for anchor links */
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Custom scrollbar for sidebar */
+      .sidebar-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .sidebar-scroll::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      .sidebar-scroll::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800 h-screen flex overflow-hidden">
+    <aside
+      class="w-72 bg-white border-r border-gray-200 flex-shrink-0 flex flex-col hidden md:flex"
+    >
+      <div class="p-6 border-b border-gray-100">
+        <h1 class="text-xl font-bold text-blue-600 tracking-tight">
+          TCP/IP Masterclass
+        </h1>
+        <p class="text-xs text-gray-400 mt-1">Comprehensive Compendium</p>
+      </div>
+      <nav class="flex-1 overflow-y-auto sidebar-scroll p-4 space-y-8">
+        <div>
+          <h3
+            class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2"
+          >
+            Section 1: Getting Started
+          </h3>
+          <ul class="space-y-1">
+            <li>
+              <a
+                href="#s1-l1"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Overview of OSI Model</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s1-l2"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >TCP/IP Stack Functions</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s1-l3"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Transport Layer Goals</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s1-l4"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >UDP Protocol</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s1-l5"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >TCP Overview</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3
+            class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2"
+          >
+            Section 2: TCP Preliminaries
+          </h3>
+          <ul class="space-y-1">
+            <li>
+              <a
+                href="#s2-l1"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >TCP vs Other Protocols</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s2-l3"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Byte Circular Buffers</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s2-l4"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Segments & Sequence #</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s2-l6"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Segment Types</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3
+            class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2"
+          >
+            Section 3: Connection Mgmt
+          </h3>
+          <ul class="space-y-1">
+            <li>
+              <a
+                href="#s3-l1"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Server vs Client</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s3-l3"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >3-Way Handshake</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s3-l4"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Connection Closing</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s3-l6"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Timeout & Backoff</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3
+            class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2"
+          >
+            Section 4: Timeout & Retransmission
+          </h3>
+          <ul class="space-y-1">
+            <li>
+              <a
+                href="#s4-l1"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Retransmission Timer</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s4-l7"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Karn’s Algorithm</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s4-l10"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Fast Retransmission</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s4-l16"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Selective ACKs (SACK)</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3
+            class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2"
+          >
+            Section 5: Flow Control
+          </h3>
+          <ul class="space-y-1">
+            <li>
+              <a
+                href="#s5-l1"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Send & Recv Windows</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s5-l4"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Window Advertisement</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s5-l12"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Nagle Algorithm</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3
+            class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2"
+          >
+            Section 6: Window Resizing
+          </h3>
+          <ul class="space-y-1">
+            <li>
+              <a
+                href="#s6-l2"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Slow Receivers</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s6-l5"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Window Opening</a
+              >
+            </li>
+            <li>
+              <a
+                href="#s6-l7"
+                class="block px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition"
+                >Silly Window Syndrome</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-8 lg:p-12 scroll-smooth">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-12">
+          <h1 class="text-4xl font-extrabold text-gray-900 mb-4">
+            TCP/IP Mechanics
+          </h1>
+          <p class="text-lg text-gray-600 leading-relaxed">
+            A comprehensive compendium covering TCP/IP from scratch to expert
+            level, derived from the course transcript. This document details the
+            OSI model, Transport Layer protocols (UDP/TCP), connection
+            management, reliable delivery mechanisms, flow control, and advanced
+            algorithms like Nagle's and Karn's.
+          </p>
+        </div>
+
+        <hr class="my-10 border-gray-200" />
+
+        <section id="section-1" class="mb-20">
+          <h2
+            class="text-3xl font-bold text-gray-800 mb-6 border-l-4 border-blue-600 pl-4"
+          >
+            Section 1: Getting Started with TCP
+          </h2>
+          <img
+            src="tcpvsosi.png"
+            alt=""
+            class="mt-2 rounded border border-gray-300"
+          />
+
+          <div class="space-y-12">
+            <article id="s1-l1">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 1: Overview of OSI Model & TCP/IP Stack
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                The OSI (Open Systems Interconnection) model is a conceptual
+                framework that standardizes communication functions into seven
+                layers: Physical, Data Link, Network, Transport, Session,
+                Presentation, and Application. It serves as a guideline for
+                building networking subsystems.
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                The TCP/IP Stack is the practical implementation of the OSI
+                model used in the real world (e.g., Linux OS implementation). In
+                TCP/IP, the functionalities of the OSI's Session and
+                Presentation layers are absorbed into the Application layer. The
+                "stack" refers to the implementation running in the OS kernel.
+              </p>
+            </article>
+
+            <article id="s1-l2">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 2: Layers Functions Overview
+              </h3>
+              <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+                <li>
+                  <strong>Physical Layer:</strong> Electrical engineering
+                  aspect. Transmission of bits as electrical signals (voltages)
+                  over wires.
+                </li>
+                <li>
+                  <strong>Data Link Layer:</strong> Responsible for Node-to-Node
+                  delivery (e.g., Ethernet using MAC addresses).
+                </li>
+                <li>
+                  <strong>Network Layer:</strong> Responsible for
+                  Source-to-Destination delivery across multiple routers (e.g.,
+                  IP, IPv6).
+                </li>
+                <li>
+                  <strong>Transport Layer:</strong> Responsible for
+                  Process-to-Process delivery. It ensures data from a specific
+                  application (e.g., Chrome) reaches the correct application on
+                  the server (e.g., Apache), utilizing Port Numbers.
+                </li>
+              </ul>
+            </article>
+
+            <article id="s1-l4">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 4: User Datagram Protocol (UDP)
+              </h3>
+              <div
+                class="bg-gray-100 p-4 rounded-md border-l-4 border-gray-500 mb-4"
+              >
+                <strong>Key Concept:</strong> UDP is a "Send and Forget"
+                protocol.
+              </div>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                UDP is connectionless (no handshake, no state maintained) and
+                stateless (forgets data immediately after sending). It does not
+                guarantee delivery, order, or error correction. It transmits
+                data in discrete chunks called <em>datagrams</em>. It is
+                suitable for loss-insensitive applications like video streaming
+                or VoIP where speed is prioritized over reliability.
+              </p>
+            </article>
+
+            <article id="s1-l5">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 5-7: TCP Overview (Reliable, Ordered, Byte-Oriented)
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Transmission Control Protocol (TCP) is the "big brother" of UDP.
+                Its core properties are:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+                <li>
+                  <strong>Connection Oriented:</strong> Must establish a
+                  connection (handshake) before sending data.
+                </li>
+                <li>
+                  <strong>Stateful:</strong> Keeps track of data sent and
+                  received.
+                </li>
+                <li>
+                  <strong>Byte-Oriented:</strong> Treats data as a continuous
+                  stream of bytes rather than discrete packets.
+                </li>
+                <li>
+                  <strong>Reliable:</strong> Uses Automatic Repeat Request (ARQ)
+                  to retransmit lost data.
+                </li>
+                <li>
+                  <strong>Ordered:</strong> Reorders packets received out of
+                  sequence.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <hr class="my-10 border-gray-200" />
+
+        <section id="section-2" class="mb-20">
+          <h2
+            class="text-3xl font-bold text-gray-800 mb-6 border-l-4 border-blue-600 pl-4"
+          >
+            Section 2: TCP Preliminaries
+          </h2>
+          <img
+            src="tcp-header.jpeg"
+            alt="tcp header Format"
+            class="mb-8 rounded border border-gray-300"
+          />
+          <div class="space-y-12">
+            <article id="s2-l3">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 3: TCP Byte Circular Buffers
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                TCP manages data flow using <strong>Circular Buffers</strong>.
+                Each connection has a Sending Buffer and a Receiving Buffer.
+                Since TCP is duplex, both sides maintain both buffers.
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                The buffer contains:
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+                <li><strong>Sent & Acknowledged:</strong> Can be discarded.</li>
+                <li>
+                  <strong>Sent & Unacknowledged:</strong> Must be kept for
+                  potential retransmission.
+                </li>
+                <li>
+                  <strong>Buffered (Not Sent):</strong> Waiting for the network
+                  to be ready.
+                </li>
+                <li><strong>Empty:</strong> Space for new application data.</li>
+              </ul>
+            </article>
+
+            <article id="s2-l4">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 4 & 5: Segments & Sequence Numbers
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Application data is chopped into <strong>Segments</strong>. Each
+                byte of data is assigned a unique
+                <strong>Sequence Number</strong>.
+              </p>
+              <div
+                class="bg-white border border-gray-300 rounded p-4 shadow-sm mb-4"
+              >
+                <p class="font-mono text-sm text-gray-700">
+                  <strong>Sequence Number:</strong> The ID of the
+                  <em>first byte</em> of data in the segment.<br /><strong
+                    >Acknowledgment Number:</strong
+                  >
+                  The sequence number of the <em>next byte</em> the receiver
+                  expects to receive.
+                </p>
+              </div>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                If a segment has Sequence #1000 and contains 500 bytes, the
+                bytes are 1000-1499. The next expected byte (Ack Number) would
+                be 1500.
+              </p>
+            </article>
+
+            <article id="s2-l6">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 6: TCP Segment Types
+              </h3>
+              <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+                <li>
+                  <strong>Data Segment:</strong> Carries application payload.
+                  Consumes Sequence numbers.
+                </li>
+                <li>
+                  <strong>Pure ACK:</strong> Carries no data, only the ACK flag
+                  and number. Does <em>not</em> consume sequence numbers. Not
+                  acknowledged by the other side.
+                </li>
+                <li>
+                  <strong>Piggybacked ACK:</strong> A data segment that also
+                  carries an ACK for received data. Highly efficient.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <hr class="my-10 border-gray-200" />
+
+        <section id="section-3" class="mb-20">
+          <h2
+            class="text-3xl font-bold text-gray-800 mb-6 border-l-4 border-blue-600 pl-4"
+          >
+            Section 3: Connection Management
+          </h2>
+
+          <div class="space-y-12">
+            <article id="s3-l2">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 2: TCP 4-Tuples
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                A TCP connection is uniquely identified by 4 values (the
+                4-tuple):
+              </p>
+              <code
+                class="block bg-gray-800 text-green-400 p-3 rounded mb-4 font-mono text-sm"
+              >
+                { Source IP, Source Port, Destination IP, Destination Port }
+              </code>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                This allows a single server machine to handle connections from
+                thousands of clients simultaneously.
+              </p>
+            </article>
+
+            <article id="s3-l3">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 3: The 3-Way Handshake
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                To establish a reliable, stateful connection, TCP uses a 3-step
+                process:
+              </p>
+              <ol class="list-decimal list-inside space-y-3 text-gray-600 ml-4">
+                <li>
+                  <strong>SYN:</strong> Client (Active Opener) sends a segment
+                  with SYN flag set and a random Initial Sequence Number (ISN).
+                  It advertises its capabilities (Window Size).
+                  <img
+                    src="3way-shake-1.png"
+                    alt="3way-shake-SYN"
+                    class="mt-2 rounded border border-gray-300"
+                  />
+                </li>
+                <li>
+                  <strong>SYN + ACK:</strong> Server (Passive Opener) responds
+                  with SYN (its own ISN) and ACK (acknowledging client's ISN +
+                  1).
+                  <img
+                    src="3way-shake-2.png"
+                    alt="3way-shake-SYN+ACK"
+                    class="mt-2 rounded border border-gray-300"
+                  />
+                </li>
+                <li>
+                  <strong>ACK:</strong> Client sends a final ACK acknowledging
+                  the server's ISN. Connection is now established
+                  bidirectionally.
+                  <img
+                    src="3way-shake-3.png"
+                    alt="3way-shake-ACK"
+                    class="mt-2 rounded border border-gray-300"
+                  />
+                </li>
+              </ol>
+              <p class="text-sm text-gray-500 mt-2">
+                <em
+                  >Note: SYN segments consume 1 sequence number even though they
+                  carry no data.</em
+                >
+              </p>
+            </article>
+
+            <article id="s3-l4">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 4: Connection Closing (4-Way Wave)
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Graceful termination requires 4 steps because the connection is
+                full-duplex (two independent data streams).
+              </p>
+              <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+                <li>Client sends <strong>FIN</strong> (I am done sending).</li>
+                <li>
+                  Server sends <strong>ACK</strong> (I hear you). Client ->
+                  Server stream is closed.
+                </li>
+                <li>
+                  Server sends <strong>FIN</strong> (I am also done sending).
+                </li>
+                <li>
+                  Client sends <strong>ACK</strong>. Server -> Client stream is
+                  closed.
+                </li>
+              </ul>
+            </article>
+
+            <article id="s3-l6">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 6: Connection Timeout & Exponential Backoff
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                If a Client sends a SYN and gets no response (Server is down),
+                it waits a timeout period before retrying. If it fails again, it
+                waits double the time. This doubling of the wait time is called
+                <strong>Exponential Backoff</strong> (e.g., 3s, 6s, 12s, 24s).
+                It prevents network flooding.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <hr class="my-10 border-gray-200" />
+
+        <section id="section-4" class="mb-20">
+          <h2
+            class="text-3xl font-bold text-gray-800 mb-6 border-l-4 border-blue-600 pl-4"
+          >
+            Section 4: TCP Timeout & Retransmission
+          </h2>
+
+          <img
+            src="tro.png"
+            alt="TCP retransmission timer"
+            class="mb-8 rounded border border-gray-300"
+          />
+
+          <div class="space-y-12">
+            <article id="s4-l1">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 1 & 2: Retransmission Timer (RTO)
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                TCP starts a timer when a segment is sent. If the ACK is not
+                received before the timer expires, the segment is considered
+                lost and is retransmitted.
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>The Challenge:</strong> Calculating the correct RTO.
+                <br />If RTO is too short = False retransmissions (waste of
+                bandwidth). <br />If RTO is too long = Network underutilization
+                (idle waiting).
+              </p>
+            </article>
+
+            <article id="s4-l5">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 5: RTO Estimation & Smoothing
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                TCP calculates RTO dynamically based on
+                <strong>RTT (Round Trip Time)</strong>. Since RTT fluctuates,
+                TCP uses a smoothing formula (Weighted Average) to prevent
+                overreacting to single outliers.
+              </p>
+              <p
+                class="bg-gray-100 p-3 rounded font-mono text-sm text-gray-700"
+              >
+                SRTT = (1 - α) * Old_SRTT + α * New_RTT_Sample
+              </p>
+            </article>
+
+            <article id="s4-l7">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 7: Karn’s Algorithm
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>Retransmission Ambiguity Problem:</strong> If a segment
+                is retransmitted, and an ACK arrives, the sender doesn't know if
+                the ACK is for the original send or the retransmission. This
+                messes up RTT calculation.
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>Karn's Solution:</strong> <br />1. Ignore RTT
+                measurements for retransmitted segments. <br />2. Use
+                Exponential Backoff for the timer on retransmissions. Do not
+                update RTO history until a segment is sent and acknowledged
+                without retransmission.
+              </p>
+            </article>
+
+            <article id="s4-l10">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 10-12: Fast Retransmission
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Timer-based retransmission is slow.
+                <strong>Fast Retransmit</strong> uses feedback from the
+                receiver. If the receiver gets out-of-order packets (creating a
+                "hole"), it sends duplicate ACKs for the missing segment.
+              </p>
+              <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+                <strong>Rule:</strong> If the Sender receives
+                <strong>3 Duplicate ACKs</strong> for the same segment, it
+                assumes the packet is lost and retransmits immediately without
+                waiting for the timer to expire.
+              </div>
+            </article>
+
+            <article id="s4-l16">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 16: Selective Acknowledgements (SACK)
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Standard ACKs are cumulative (they only say "I have everything
+                up to X"). If multiple packets are lost, standard TCP can only
+                learn about one loss per Round Trip Time.
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>SACK</strong> allows the receiver to specify blocks of
+                data it <em>has</em> received (e.g., "I have 1-100, and 300-400,
+                but I am missing 101-299"). This allows the sender to fill
+                multiple holes in one go.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <hr class="my-10 border-gray-200" />
+
+        <section id="section-5" class="mb-20">
+          <h2
+            class="text-3xl font-bold text-gray-800 mb-6 border-l-4 border-blue-600 pl-4"
+          >
+            Section 5: Data Flow Control & Window Management
+          </h2>
+
+          <img
+            src="sliding-window-protocol.jpg"
+            alt="TCP Sliding Window"
+            class="mb-8 rounded border border-gray-300"
+          />
+
+          <div class="space-y-12">
+            <article id="s5-l1">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 1: Send and Receive Windows
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Flow control ensures the sender does not overwhelm the receiver.
+                Each side maintains a <strong>Receive Window</strong> (buffer
+                space available) and advertises this size to the sender.
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>Send Window:</strong> The amount of data the sender is
+                allowed to have "in flight" (unacknowledged). Its size is
+                determined by the Receiver's advertised window.
+              </p>
+            </article>
+
+            <article id="s5-l5">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 5: Sliding Window Rules
+              </h3>
+              <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+                <li>
+                  The window "slides" right when an ACK is received (confirming
+                  old data is delivered).
+                </li>
+                <li>
+                  The window expands or shrinks based on the Window Size value
+                  in the incoming TCP Header.
+                </li>
+                <li>
+                  <strong>Una Pointer:</strong> Oldest unacknowledged byte.
+                </li>
+                <li><strong>Next Pointer:</strong> Next byte to send.</li>
+              </ul>
+            </article>
+
+            <article id="s5-l12">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 11 & 12: Tinygrams & Nagle’s Algorithm
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>Tinygrams:</strong> Small packets (e.g., 1 byte of data
+                with 40 bytes of header). These waste bandwidth.
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>Nagle’s Algorithm:</strong> A self-clocking mechanism to
+                cure tinygrams. It says: <br /><em
+                  >"Do not send small data immediately. Buffer it until you have
+                  a full segment's worth OR until all previously sent data is
+                  acknowledged."</em
+                >
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <hr class="my-10 border-gray-200" />
+
+        <section id="section-6" class="mb-20">
+          <h2
+            class="text-3xl font-bold text-gray-800 mb-6 border-l-4 border-blue-600 pl-4"
+          >
+            Section 6: Window Resizing
+          </h2>
+
+          <img
+            src="silly-window.png"
+            alt="TCP silly window syndrome"
+            class="mb-8 rounded border border-gray-300"
+          />
+
+          <div class="space-y-12">
+            <article id="s6-l2">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 2 & 3: Slow Receivers & Window Shrinking
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                If the receiving application is slow to read data from the
+                buffer, the TCP Receive Window fills up. The receiver will
+                advertise a smaller and smaller window size (Window Shrinking)
+                to tell the sender to slow down. Eventually, it may advertise a
+                <strong>Zero Window</strong>, stopping transmission entirely.
+              </p>
+            </article>
+
+            <article id="s6-l5">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 5 & 6: Window Opening & Zero Window Probes
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                When the receiver finally clears space, it sends a
+                <strong>Window Update</strong> (Window Opening ACK). If this ACK
+                is lost, a deadlock could occur (Sender waiting for update,
+                Receiver waiting for data).
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>Solution: Zero Window Probes.</strong> The sender
+                periodically sends a special segment (often 1 byte) to ask "Is
+                your window still zero?". This forces the receiver to reply with
+                its current status.
+              </p>
+            </article>
+
+            <article id="s6-l7">
+              <h3 class="text-2xl font-semibold text-gray-800 mb-3">
+                Lection 7-9: Silly Window Syndrome (SWS)
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                SWS occurs when the receiver advertises tiny amounts of space
+                (e.g., 1 byte), causing the sender to send tiny segments. To
+                avoid this:
+              </p>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                <strong>Clark’s Solution (Receiver Side):</strong> Do not
+                advertise a larger window until you have a significant amount of
+                space (usually MSS or half the buffer). Keep advertising Zero
+                Window until then.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
